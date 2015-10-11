@@ -1,12 +1,20 @@
 Comparison of commonalities and differences between LDP, Hydra and LDF APIs
 
-## Links
+## Specs
 
 * http://www.w3.org/TR/ldp/
 * http://www.w3.org/TR/ldp-paging/
 * http://www.hydra-cg.com/spec/latest/core/
 * http://www.hydra-cg.com/spec/latest/linked-data-fragments/
 * http://www.hydra-cg.com/spec/latest/triple-pattern-fragments/
+
+## Issues
+
+Hydra
+* [Interoperability with Linked Data Platform (especially regarding collections and paging)](https://github.com/HydraCG/Specifications/issues/36)
+* [Add support for describing headers accepted in supported operations](https://github.com/HydraCG/Specifications/issues/99)
+* [The TPF spec should recommend paging](https://github.com/HydraCG/Specifications/issues/92)
+* [Discuss how usage of Collections "breaks" relationships](https://github.com/HydraCG/Specifications/issues/41)
 
 ## Data vs. API
 

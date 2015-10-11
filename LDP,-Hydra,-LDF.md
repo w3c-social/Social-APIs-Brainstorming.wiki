@@ -32,6 +32,7 @@ LDP and Hydra/LDF provide vocabularies for describing APIs, distinct from vocabu
 ### Paging
 * http://www.w3.org/TR/ldp-paging/
 * http://www.hydra-cg.com/spec/latest/core/#collections
+* http://www.hydra-cg.com/spec/latest/triple-pattern-fragments/#paging
 
 ## Describing responses
 One of main difference between LDP and Hydra/LDF seems to relate to difference in where one can find statements about the response. While LDP puts it in HTTP Headers, Hydra/LDF include it in the body of response.

@@ -5,6 +5,7 @@ A post is composed of some content properties, publish date, url, and author.
 * published - ISO8601 timestamp
 * author - author object
 * url - the URL of the individual post
+* type - optional. If not present, and if the consuming application needs to know a type, use [Post Type Discovery](http://indiewebcamp.com/post-type-discovery) to infer the post type from the properties.
 * properties - the contents of the post, see post types below for a list of valid properties
 
 # Author
@@ -19,32 +20,18 @@ An author object consists of a display name, photo URL, and URL to the author pr
 }
 ```
 
-# Post Types
+# Post Properties
 
-### Note
-* content
-
-### Article
 * name
 * content
-
-### Photo
 * photo
-* content
+* like-of
+* repost-of
+* in-reply-to
+* rsvp
 
-### Like
-* like-of (URL)
-
-### Repost
-* repost-of (URL)
-* TODO: how/whether to embed the reposted object?
-
-### Reply
-* in-reply-to (URL)
-
-### RSVP
-* in-reply-to (URL)
-* rsvp (yes,no,maybe)
+## Issues
+* how/whether to embed the reposted object?
 
 ## Example Post
 

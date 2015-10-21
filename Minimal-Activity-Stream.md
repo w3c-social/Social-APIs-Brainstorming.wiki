@@ -100,3 +100,89 @@ The collection may also have its own properties such as "name" or "author".
 }
 ```
 
+## Deriving the Syntax
+
+This syntax is derived from HTML with Microformats2, converted to JSON, converted to a simplified JSON. The examples below illustrate the process.
+
+## Note
+
+### HTML + Microformats
+```html
+<article class="h-entry">
+  <h1 class="p-name">Hello World</h1>
+  <p>Published by <a class="p-author h-card" href="http://example.com/">A. Developer</a>
+     on <a href="http://example.com/2015/10/21" class="u-url"><time class="dt-published" datetime="2015-10-21T12:00:00-0700">October 21<sup>st</sup>, 2015</time></a>
+ 
+  <p class="p-summary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.</p>
+ 
+  <div class="e-content"><p>Donec dapibus enim lacus, <i>a vehicula magna bibendum non</i>. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in.</p></div>
+</article>
+```
+
+### Parsed Microformats JSON
+
+```json
+{
+  "items": [
+    {
+      "type": [
+        "h-entry"
+      ],
+      "properties": {
+        "author": [
+          {
+            "type": [
+              "h-card"
+            ],
+            "properties": {
+              "name": [
+                "A. Developer"
+              ],
+              "url": [
+                "http:\/\/example.com\/"
+              ]
+            },
+            "value": "A. Developer"
+          }
+        ],
+        "name": [
+          "Hello World"
+        ],
+        "summary": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar."
+        ],
+        "url": [
+          "http:\/\/example.com\/2015\/10\/21"
+        ],
+        "published": [
+          "2015-10-21T12:00:00-0700"
+        ],
+        "content": [
+          {
+            "html": "<p>Donec dapibus enim lacus, <i>a vehicula magna bibendum non<\/i>. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in.<\/p>",
+            "value": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Simplified JSON
+
+```json
+{
+  "published": "2015-10-21T12:00:00-0700",
+  "url": "http://example.com/2015/10/21",
+  "author": {
+    "name": "A. Developer",
+    "url": "http://example.com"
+  },
+  "properties": {
+    "name": "Hello World",
+    "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.",
+    "content": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
+  }
+}
+```

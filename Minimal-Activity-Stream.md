@@ -22,18 +22,29 @@ An author object consists of a display name, photo URL, and URL to the author pr
 # Post Types
 
 ### Note
+* content
 
 ### Article
+* name
+* content
 
 ### Photo
+* photo
+* content
 
 ### Like
+* like-of (URL)
 
 ### Repost
+* repost-of (URL)
+* TODO: how/whether to embed the reposted object?
 
 ### Reply
+* in-reply-to (URL)
 
 ### RSVP
+* in-reply-to (URL)
+* rsvp (yes,no,maybe)
 
 ## Example Post
 

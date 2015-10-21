@@ -10,7 +10,7 @@ A post is composed of a publish date, url, author, and content properties.
 * type - optional. If not present, and if the consuming application needs to know a type, use [Post Type Discovery](http://indiewebcamp.com/post-type-discovery) to infer the post type from the properties.
 * properties - the contents of the post, see post types below for a list of valid properties
 
-## Author
+### Author
 
 An author object consists of a display name, photo URL, and URL to the author profile.
 
@@ -22,7 +22,7 @@ An author object consists of a display name, photo URL, and URL to the author pr
 }
 ```
 
-## Post Properties
+### Post Properties
 
 The list of valid post properties is out of scope of this syntax document, and are defined in the vocabulary document instead. This allows new vocabularies to be developed outside the development of the syntax.
 
@@ -39,7 +39,7 @@ This means when a property is expected to have a URL value, the URL will be in t
   }
 ```
 
-## Example Post
+### Example Post
 
 ```json
 {
@@ -48,7 +48,7 @@ This means when a property is expected to have a URL value, the URL will be in t
   "author": {
     "name": "Alice",
     "url": "http://alice.example.com",
-    "photo": "http://alice.example.com/photo"
+    "photo": "http://alice.example.com/photo.jpg"
   },
   "properties": {
     "name": "Hello World",
@@ -64,7 +64,7 @@ This means when a property is expected to have a URL value, the URL will be in t
   "author": {
     "name": "Alice",
     "url": "http://alice.example.com",
-    "photo": "http://alice.example.com/photo"
+    "photo": "http://alice.example.com/photo.jpg"
   },
   "properties": {
     "like-of": {
@@ -75,13 +75,23 @@ This means when a property is expected to have a URL value, the URL will be in t
 ```
 
 
-# Collections
+## Collections
 
-Posts can live inside of collections. A collection may be a home page feed, or a feed of other posts such as a list of contacts, a list of things someone has liked, etc. There is no requirement that all posts in a collection need to be of the same type. 
+Posts can live inside of collections. A collection may be a home page feed, or a feed of other posts such as a list of contacts, a list of things someone has liked, etc. There is no requirement that all posts in a collection need to be of the same type.
+
+The collection may also have its own properties such as "name" or "author". 
 
 ```json
 {
   "url": "http://alice.example.com/collectionurl",
+  "properties": {
+    "name": "Alice's Home Page",
+    "author": {
+      "name": "Alice",
+      "url": "http://alice.example.com",
+      "photo": "http://alice.example.com/photo"
+    }
+  },
   "items": [
     {
       ...

@@ -2,20 +2,19 @@
 
 ## Posts
 
-A post is composed of a publish date, url, author, and content properties.
+A post is composed of a "type" property, and one or more additional properties that describe the post.
 
-* published - ISO8601 timestamp
-* author - author object
-* url - the URL of the individual post
-* type - optional. If not present, and if the consuming application needs to know a type, use [Post Type Discovery](http://indiewebcamp.com/post-type-discovery) to infer the post type from the properties.
-* properties - the contents of the post, see post types below for a list of valid properties
+The "type" property has a value that describes the vocabulary of this post. Common values include "entry", "card", etc. See [Microformats 2 vocabularies](http://microformats.org/wiki/microformats-2#v2_vocabularies) for the full list.
+
+Any additional properties in the post object are considered part of the post's vocabulary.
 
 ### Author
 
-An author object consists of a display name, photo URL, and URL to the author profile.
+An author is represented by the h-card vocabulary, and consists of a name, photo URL, URL to the author profile, and [others](http://microformats.org/wiki/h-card).
 
 ```json
 {
+  "type": "card",
   "name": "Aaron Parecki",
   "photo": "http://aaronparecki.com/photo.jpg",
   "url": "http://aaronparecki.com/"
@@ -24,53 +23,40 @@ An author object consists of a display name, photo URL, and URL to the author pr
 
 ### Post Properties
 
-The list of valid post properties is out of scope of this syntax document, and are defined in the vocabulary document instead. This allows new vocabularies to be developed outside the development of the syntax.
+The list of valid post properties is out of scope of this syntax document, and are defined by the vocabularies instead. This allows new vocabularies to be developed outside the development of the syntax.
 
-Most values will be strings. If a property (such as `in-reply-to`) references another object, the value of the property is a JSON object with a property "url" referencing the object, and may contain other properties that are copied from the original object.
-
-This means when a property is expected to have a URL value, the URL will be in the "url" property of the object.
-
-```json
-  "properties": {
-    "content": "Hello world",
-    "in-reply-to": {
-      "url": "http://example.com/note/abc123"
-    }
-  }
-```
+Most values will be strings. If a property (such as `author`) references another object, the value of the property is a JSON object with a property "url" referencing the object, and may contain other properties that belong to the original object.
 
 ### Example Post
 
 ```json
 {
+  "type": "entry",
   "published": "2015-10-20T15:49:00-0700",
   "url": "http://example.com/post/fsjeuu8372",
   "author": {
+    "type": "card",
     "name": "Alice",
     "url": "http://alice.example.com",
     "photo": "http://alice.example.com/photo.jpg"
   },
-  "properties": {
-    "name": "Hello World",
-    "content": "This is a blog post"
-  }
+  "name": "Hello World",
+  "content": "This is a blog post"
 }
 ```
 
 ```json
 {
+  "type": "entry",
   "published": "2015-10-20T15:49:00-0700",
   "url": "http://example.com/like/r23eugi02c",
   "author": {
+    "type": "card",
     "name": "Alice",
     "url": "http://alice.example.com",
     "photo": "http://alice.example.com/photo.jpg"
   },
-  "properties": {
-    "like-of": {
-      "url": "http://bob.example.com/post/100"
-    }
-  }
+  "like-of": "http://bob.example.com/post/100"
 }
 ```
 
@@ -83,14 +69,14 @@ The collection may also have its own properties such as "name" or "author".
 
 ```json
 {
+  "type": "feed",
   "url": "http://alice.example.com/collectionurl",
-  "properties": {
-    "name": "Alice's Home Page",
-    "author": {
-      "name": "Alice",
-      "url": "http://alice.example.com",
-      "photo": "http://alice.example.com/photo"
-    }
+  "name": "Alice's Home Page",
+  "author": {
+    "type": "card",
+    "name": "Alice",
+    "url": "http://alice.example.com",
+    "photo": "http://alice.example.com/photo"
   },
   "items": [
     {
@@ -173,16 +159,15 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
 
 ```json
 {
-  "published": "2015-10-21T12:00:00-0700",
-  "url": "http://example.com/2015/10/21",
+  "type": "entry",
   "author": {
     "name": "A. Developer",
     "url": "http://example.com"
   },
-  "properties": {
-    "name": "Hello World",
-    "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.",
-    "content": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
-  }
+  "published": "2015-10-21T12:00:00-0700",
+  "url": "http://example.com/2015/10/21",
+  "name": "Hello World",
+  "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.",
+  "content": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
 }
 ```

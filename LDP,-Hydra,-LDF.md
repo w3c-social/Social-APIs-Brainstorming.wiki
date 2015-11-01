@@ -24,6 +24,7 @@ LDP and Hydra/LDF provide vocabularies for describing APIs, distinct from vocabu
 
 * Link relations [describedBy](http://www.w3.org/TR/ldp/#link-relation-describedby) & [describes](https://tools.ietf.org/html/rfc6892)
 * [foaf:primaryTopic](http://xmlns.com/foaf/spec/#term_primaryTopic)
+* [void:inDataset](http://vocab.deri.ie/void#inDataset)
 
 ## Collections
 * http://www.w3.org/TR/ldp/#ldpdc | http://www.w3.org/TR/ldp/#ldpic
